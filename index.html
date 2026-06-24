@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CosForm Studio 配方生成器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="配方需求输入">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">CF</div>
+          <div>
+            <h1>CosForm Studio</h1>
+            <p>化妆品配方工程工作台</p>
+          </div>
+        </div>
+
+        <form id="briefForm" class="brief-form">
+          <section class="control-section">
+            <label for="productType">产品类型</label>
+            <select id="productType" name="productType">
+              <option value="serum">精华液</option>
+              <option value="cream">面霜</option>
+              <option value="lotion">乳液</option>
+              <option value="toner">化妆水</option>
+              <option value="cleanser">洁面啫喱</option>
+              <option value="sunscreen">防晒乳</option>
+            </select>
+          </section>
+
+          <section class="control-section">
+            <label for="skinType">目标肤质</label>
+            <select id="skinType" name="skinType">
+              <option value="sensitive">敏感肌</option>
+              <option value="oily">油痘肌</option>
+              <option value="dry">干性肌</option>
+              <option value="combo">混合肌</option>
+              <option value="mature">熟龄肌</option>
+            </select>
+          </section>
+
+          <section class="control-section">
+            <label for="market">目标市场</label>
+            <select id="market" name="market">
+              <option value="china">中国大陆</option>
+              <option value="eu">欧盟</option>
+              <option value="asean">东盟</option>
+              <option value="global">通用研发初筛</option>
+            </select>
+          </section>
+
+          <section class="control-section">
+            <label>核心功效</label>
+            <div class="chip-grid" role="group" aria-label="核心功效">
+              <label class="chip"><input type="checkbox" name="benefits" value="hydrating" checked />保湿</label>
+              <label class="chip"><input type="checkbox" name="benefits" value="repair" checked />修护</label>
+              <label class="chip"><input type="checkbox" name="benefits" value="brightening" />提亮</label>
+              <label class="chip"><input type="checkbox" name="benefits" value="antiacne" />控油净痘</label>
+              <label class="chip"><input type="checkbox" name="benefits" value="antiaging" />抗老</label>
+              <label class="chip"><input type="checkbox" name="benefits" value="soothing" />舒缓</label>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <label>配方限制</label>
+            <div class="switch-list" role="group" aria-label="配方限制">
+              <label class="switch"><input type="checkbox" name="constraints" value="fragranceFree" checked /><span></span>无香精</label>
+              <label class="switch"><input type="checkbox" name="constraints" value="alcoholFree" checked /><span></span>无乙醇</label>
+              <label class="switch"><input type="checkbox" name="constraints" value="essentialOilFree" checked /><span></span>无精油</label>
+              <label class="switch"><input type="checkbox" name="constraints" value="siliconeFree" /><span></span>无硅油</label>
+              <label class="switch"><input type="checkbox" name="constraints" value="ionTolerant" /><span></span>耐离子/高电解质</label>
+            </div>
+          </section>
+
+          <section class="control-section two-col">
+            <div>
+              <label for="targetCost">成本策略</label>
+              <select id="targetCost" name="targetCost">
+                <option value="balanced">均衡</option>
+                <option value="low">经济</option>
+                <option value="premium">高端</option>
+              </select>
+            </div>
+            <div>
+              <label for="texture">目标肤感</label>
+              <select id="texture" name="texture">
+                <option value="light">清爽</option>
+                <option value="silky">丝滑</option>
+                <option value="rich">滋润</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="control-section two-col">
+            <div>
+              <label for="viscosity">黏度目标</label>
+              <select id="viscosity" name="viscosity">
+                <option value="low">低黏流动</option>
+                <option value="medium" selected>中等铺展</option>
+                <option value="high">高黏挂壁</option>
+              </select>
+            </div>
+            <div>
+              <label for="packaging">包材形式</label>
+              <select id="packaging" name="packaging">
+                <option value="pump">泵瓶</option>
+                <option value="dropper">滴管</option>
+                <option value="jar">广口罐</option>
+                <option value="tube">软管</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <label for="customNeed">补充需求</label>
+            <textarea id="customNeed" name="customNeed" rows="3" placeholder="例如：烟酰胺 5%、避免 PEG、肤感不能粘、适合夏季使用"></textarea>
+          </section>
+
+          <section class="control-section">
+            <label for="batchSize">打样量</label>
+            <div class="input-with-unit">
+              <input id="batchSize" name="batchSize" type="number" min="50" max="10000" step="50" value="1000" />
+              <span>g</span>
+            </div>
+          </section>
+
+          <button class="primary-action" type="submit">生成配方方案</button>
+        </form>
+      </aside>
+
+      <section class="workspace" aria-live="polite">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Formula Draft</p>
+            <h2 id="formulaTitle">敏感肌保湿修护精华液</h2>
+          </div>
+          <div class="score-strip">
+            <div><span id="compatScore">92</span><small>适配分</small></div>
+            <div><span id="totalPercent">100.00%</span><small>总量</small></div>
+            <div><span id="targetPh">5.2-5.8</span><small>目标 pH</small></div>
+            <div><span id="costEstimate">¥18.4</span><small>原料/kg</small></div>
+          </div>
+        </header>
+
+        <section class="metric-grid">
+          <article><small>建议黏度</small><strong id="specViscosity">2500-4500 cP</strong></article>
+          <article><small>防腐策略</small><strong id="preservationText">温和广谱</strong></article>
+          <article><small>包材建议</small><strong id="packagingText">避光泵瓶</strong></article>
+          <article><small>法规初筛</small><strong id="regulatoryText">普通护肤初筛通过</strong></article>
+          <article><small>耐离子性</small><strong id="ionToleranceText">中等</strong></article>
+        </section>
+
+        <div class="insight-row">
+          <article>
+            <span class="dot blue"></span>
+            <div>
+              <h3>配方逻辑</h3>
+              <p id="logicText"></p>
+            </div>
+          </article>
+          <article>
+            <span class="dot green"></span>
+            <div>
+              <h3>工艺窗口</h3>
+              <p id="processText"></p>
+            </div>
+          </article>
+          <article>
+            <span class="dot amber"></span>
+            <div>
+              <h3>开发提示</h3>
+              <p id="warningText"></p>
+            </div>
+          </article>
+        </div>
+
+        <section class="formula-panel">
+          <div class="panel-head">
+            <h3>建议配方</h3>
+            <div class="panel-actions">
+              <button class="ghost-action" type="button" id="copyButton">复制方案</button>
+              <div class="view-tabs" role="tablist" aria-label="视图">
+                <button class="active" type="button" data-view="percent">百分比</button>
+                <button type="button" data-view="batch">称量</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>阶段</th>
+                  <th>原料</th>
+                  <th>INCI/说明</th>
+                  <th class="numeric" id="amountHeader">%</th>
+                  <th>作用</th>
+                  <th>推荐牌号</th>
+                  <th>耐离子提示</th>
+                  <th class="numeric">估价/kg</th>
+                </tr>
+              </thead>
+              <tbody id="formulaBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="formula-panel">
+            <div class="panel-head"><h3>原料选择依据</h3></div>
+            <ul id="rationaleList" class="check-list"></ul>
+          </article>
+          <article class="formula-panel">
+            <div class="panel-head"><h3>工艺步骤</h3></div>
+            <ol id="processSteps" class="steps"></ol>
+          </article>
+          <article class="formula-panel">
+            <div class="panel-head"><h3>风险与验证</h3></div>
+            <ul id="riskList" class="check-list"></ul>
+          </article>
+          <article class="formula-panel">
+            <div class="panel-head"><h3>打样记录模板</h3></div>
+            <ul id="testList" class="check-list"></ul>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

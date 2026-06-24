@@ -1,0 +1,17 @@
+{
+  "name": "cosform-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "化妆品配方需求生成配方的静态 Web APP",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve .",
+    "build": "echo Static app: no build step required"
+  },
+  "keywords": [
+    "cosmetic",
+    "formula",
+    "static-app"
+  ],
+  "license": "UNLICENSED"
+}
